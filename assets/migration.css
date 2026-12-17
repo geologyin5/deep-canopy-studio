@@ -209,3 +209,27 @@ main:not(.home-page){max-width:1320px;padding-top:0}
 .related .cover:hover>div{border-color:var(--sage)}
 @media(max-width:900px){.intro.editorial-intro .intro-content{column-gap:30px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.expedition-page .modules{gap:24px}}
 @media(max-width:680px){.site-header{padding:18px 20px}.intro.editorial-intro{padding:28px 0 24px;margin-bottom:26px}.intro.editorial-intro .intro-content{display:flex;flex-direction:column;gap:12px}.intro.editorial-intro h1{font-size:clamp(38px,9vw,52px);margin:0}.intro.editorial-intro p:not(.page-kicker){font-size:15px}.expedition-page .modules{display:flex;flex-direction:column;align-items:stretch;gap:22px}.expedition-page .modules>.picture:first-child{order:0}.expedition-page .modules>.picture:first-child+.text-module{order:-1}.modules{gap:24px}.research-page .feature-footer{padding:15px}.related .cover>div{padding-left:0}}
+
+
+/* One-row related-content carousel, shared by all interior pages. */
+.related{min-width:0}
+.related .cover-grid{display:flex;flex-wrap:nowrap;align-items:stretch;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#46584a transparent;padding:2px 0 12px;margin:0}
+.related .cover-grid>.cover{flex:0 0 calc((100% - 48px)/4);min-width:0;scroll-snap-align:start}
+.related .cover-grid>.cover:hover{transform:none}
+.related .cover-grid>.cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.related .cover-grid>.cover>div{flex:1}
+.related .cover-grid:focus-visible{outline:1px solid var(--sage,#cfe3ad);outline-offset:4px}
+.related .carousel-heading{display:flex;align-items:center;gap:18px;margin:0 0 17px}
+.related .carousel-heading>.kicker{display:flex;align-items:center;gap:16px;flex:1;min-width:0;font-size:11px;letter-spacing:.2em;margin:0}
+.related .carousel-heading>.kicker::after{content:"";height:1px;background:var(--edge,#344039);flex:1}
+.related .carousel-controls{display:flex;gap:8px;flex:none}
+.related .carousel-controls[hidden]{display:none}
+.related .carousel-arrow{width:38px;height:38px;display:grid;place-items:center;border:1px solid #52634f;background:transparent;color:var(--cream,#eef1e7);border-radius:50%;padding:0;cursor:pointer;transition:background .15s,border-color .15s}
+.related .carousel-arrow:hover:not(:disabled){background:#263629;border-color:var(--sage,#cfe3ad)}
+.related .carousel-arrow:disabled{opacity:.32;cursor:default}
+.related .carousel-ready{scrollbar-width:none}
+.related .carousel-ready::-webkit-scrollbar{display:none}
+@media(max-width:1000px){.related .cover-grid>.cover{flex-basis:calc((100% - 32px)/3)}}
+@media(max-width:700px){.related .cover-grid{gap:12px}.related .cover-grid>.cover{flex-basis:calc((100% - 12px)/2)}.related .carousel-heading{gap:12px}.related .carousel-arrow{width:34px;height:34px}}
+@media(max-width:420px){.related .cover-grid>.cover{flex-basis:78%}}
+@media(prefers-reduced-motion:reduce){.related .carousel-arrow{transition:none}}
