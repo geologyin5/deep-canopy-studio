@@ -99,3 +99,34 @@ main.home-page.studio-home{width:100%;max-width:none;min-width:0;margin-inline:a
 .studio-home .studio-text-link{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:1000px){main.home-page.studio-home{padding-inline:0}.studio-home .studio-wrap{padding-inline:24px}.studio-home .hero-inner{padding:36px 28px 68px}.studio-home .hero-copy{width:58%}.studio-home .hero h1{font-size:clamp(44px,5.8vw,62px)}}
 @media(max-width:700px){main.home-page.studio-home{padding:0 0 48px}.studio-home .studio-wrap{padding-inline:18px}.studio-home .studio-hero{min-height:510px}.studio-home .hero-inner{padding:105px 22px 75px}.studio-home .hero-copy{width:100%}.studio-home .hero h1{font-size:clamp(40px,9vw,58px)}.studio-home .hero-location{left:22px;bottom:18px}.studio-home .studio-brief{grid-template-columns:minmax(0,1fr);gap:18px;padding:32px 0}.studio-home .studio-projects,.studio-home .studio-field,.studio-home .studio-stories{grid-template-columns:minmax(0,1fr)}.studio-home .studio-hero-actions{gap:14px}.studio-home .studio-hero-actions .button{max-width:100%}}
+
+
+/* A quieter, text-led homepage beneath the full-bleed hero. */
+.studio-home .home-introduction{align-items:start;padding:56px 0 50px}
+.home-introduction .home-editorial-copy{max-width:100%}
+.home-editorial-copy p{font-size:17px;line-height:1.8;color:var(--soft);margin:0 0 16px}
+.studio-home .home-section-deck{font-size:16px;line-height:1.75;color:var(--soft);max-width:780px;margin:0 0 26px}
+.studio-home .home-research{padding:42px 0 44px;border-bottom:1px solid var(--edge)}
+.home-research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.home-research-item{min-width:0;border-top:2px solid #a4b78d;padding:24px 0 2px;display:flex;flex-direction:column;align-items:flex-start}
+.home-research-item.space-item{border-top-color:#c79970}
+.home-research-item .kicker,.home-outreach-grid .kicker{margin:0 0 10px;font-size:10px}
+.home-research-item h3,.home-outreach-grid h3{font:400 clamp(24px,2.5vw,34px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.028em;color:var(--cream);margin:0 0 13px}
+.home-research-item p:not(.kicker),.home-outreach-grid p:not(.kicker),.home-field-copy p:not(.kicker){font-size:16px;line-height:1.75;color:var(--soft);margin:0 0 20px;max-width:65ch}
+.home-research-item .studio-text-link,.home-outreach-grid .studio-text-link{margin-top:auto}
+.studio-home .home-field-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(26px,5vw,64px);padding:48px 0;border-bottom:1px solid var(--edge)}
+.home-field-photo{margin:0;min-width:0}
+.home-field-photo a{display:block}
+.home-field-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.home-field-photo figcaption{font-size:11px;color:var(--soft);line-height:1.5;margin-top:10px}
+.home-field-copy{min-width:0}
+.home-field-copy .kicker{margin:0 0 10px}
+.home-field-copy h2{font:400 clamp(30px,3.3vw,48px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:var(--cream);margin:0 0 20px}
+.home-field-links{display:flex;flex-wrap:wrap;gap:14px 24px}
+.studio-home .home-outreach{padding:42px 0 0}
+.home-outreach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.home-outreach-grid article{min-width:0;display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--edge);padding-top:20px}
+.home-outreach-grid h3{font-size:clamp(23px,2.1vw,29px)}
+.home-outreach-grid p:not(.kicker){font-size:15px}
+@media(max-width:900px){.home-research-grid{gap:26px}.home-outreach-grid{gap:20px}.studio-home .home-field-feature{gap:30px}}
+@media(max-width:700px){.studio-home .home-introduction{padding:34px 0}.home-editorial-copy p{font-size:15px}.studio-home .home-research,.studio-home .home-field-feature{padding:32px 0}.studio-home .home-outreach{padding-top:32px}.home-research-grid,.studio-home .home-field-feature,.home-outreach-grid{grid-template-columns:minmax(0,1fr);gap:24px}.home-field-copy{order:-1}.home-field-photo{max-width:100%}.home-research-item p:not(.kicker),.home-field-copy p:not(.kicker){font-size:15px}.home-research-item{padding-top:18px}.home-outreach-grid article{padding-top:16px}}
