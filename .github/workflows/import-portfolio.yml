@@ -1,0 +1,47 @@
+name: Import restored portfolio
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and extract site package
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import zipfile, shutil, re
+          archive = Path("DeepCanopy-ready-site.zip")
+          assert archive.is_file(), "Upload DeepCanopy-ready-site.zip to the repository root first."
+          allowed_dirs = {"home", "research", "expeditions", "films", "media", "photography", "photography-1", "field-notes", "writing", "books", "awards-recognition", "contact", "contact-1", "beneath-the-canopy", "landscapes-waterways", "life-along-the-river", "returning-to-the-amazon", "wildlife", "wildlife-photography", "academic-cv"}
+          with zipfile.ZipFile(archive) as z:
+              members = z.infolist()
+              assert len(members) < 300 and sum(i.file_size for i in members) < 100_000_000
+              for i in members:
+                  p = PurePosixPath(i.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and not i.is_dir()
+                  assert (i.filename in {"index.html", ".nojekyll", "robots.txt", "assets/migration.css", "assets/migration.js", "assets/ember.webp", "assets/observatory.webp"} or (len(p.parts) == 2 and p.parts[0] in allowed_dirs and p.parts[1] == "index.html") or re.fullmatch(r"assets/photos/[0-9a-f]{16}\.webp", i.filename)), i.filename
+              assert {"index.html","research/index.html","assets/migration.css"}.issubset(z.namelist())
+              for i in members:
+                  dst = Path(i.filename)
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(i) as src, dst.open("wb") as target:
+                      shutil.copyfileobj(src, target)
+          archive.unlink()
+          PY
+      - name: Commit restored site to review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c portfolio-import-${{ github.run_id }}
+          git add -A
+          git commit -m "Restore independent portfolio from verified website package"
+          git push origin HEAD
+          echo "Review and merge the branch portfolio-import-${{ github.run_id }} into main to deploy." >> "$GITHUB_STEP_SUMMARY"
