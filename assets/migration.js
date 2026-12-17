@@ -1,0 +1,1 @@
+const d=document.querySelector('#lightbox');if(d){const i=d.querySelector('img');document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const p=b.querySelector('img');if(p){i.src=p.src;i.alt=p.alt;d.showModal()}}));d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}
