@@ -1,5 +1,5 @@
 /* DeepCanopy Journal — long-form article template, natural photo proportions. */
-.journal-page{--journal-text:#dce2d8;--journal-muted:#aeb9ac;--journal-gold:#d4b98a;--journal-rule:#39433a;--journal-width:700px;--journal-wide:1000px}
+.journal-page{--journal-text:#dce2d8;--journal-muted:#aeb9ac;--journal-gold:#d4b98a;--journal-rule:#39433a;--journal-width:900px;--journal-wide:var(--journal-width)}
 .journal-page .journal-back{display:inline-flex;align-items:center;gap:6px;padding:0 0 3px;border-bottom:1px solid #8e9b82;font-size:13px;font-weight:550;color:#d8e0d2;text-decoration:none}
 .journal-page>.journal-back{margin:24px 0 0}
 .journal-page .journal-back:hover{color:var(--journal-gold);border-color:var(--journal-gold)}
@@ -73,16 +73,10 @@
 }
 @media(prefers-reduced-motion:reduce){.journal-image-button img{transition:none}}
 
-/* A single reading rail: no alternating wide and narrow sections. */
-.journal-page{--journal-width:800px;--journal-wide:var(--journal-width)}
+/* Shared outer width for text-only sections AND side-by-side photo stories.
+   Keep the original two-column portrait layouts at desktop sizes. */
 .journal-article{width:100%;max-width:var(--journal-width);margin-inline:auto}
 .journal-article>.journal-back{margin-top:24px}
-.journal-head{width:100%;max-width:none;padding-inline:0}
-.journal-cover,.journal-toc,.journal-section,.journal-copy,.journal-side-story,.journal-diptych,.journal-scientific,.journal-closing,.journal-footer{width:100%;max-width:none;min-width:0;box-sizing:border-box}
-.journal-side-story{display:flex;flex-direction:column;align-items:stretch;gap:22px}
-.journal-side-story-reverse{flex-direction:column-reverse}
-.journal-side-copy{width:100%}
-.journal-side-story .journal-portrait{width:100%;max-width:none;margin:0}
-.journal-side-story .journal-portrait .journal-image-button{max-width:300px;margin-inline:auto}
-.journal-side-story .journal-portrait figcaption{max-width:300px;margin-inline:auto}
-@media(max-width:620px){.journal-side-story{gap:18px}.journal-side-story .journal-portrait .journal-image-button,.journal-side-story .journal-portrait figcaption{max-width:245px}}
+.journal-head{width:100%;max-width:100%;padding-inline:0}
+.journal-copy,.journal-side-story,.journal-diptych,.journal-cover,.journal-toc,.journal-closing,.journal-footer{width:100%;max-width:var(--journal-width);box-sizing:border-box}
+.journal-side-story .journal-portrait{min-width:0}
