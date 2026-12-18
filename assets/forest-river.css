@@ -1,0 +1,19 @@
+/* Article-specific seasonal feature; the shared journal width remains unchanged. */
+.forest-river-page .journal-cover .journal-image-button img{aspect-ratio:1600/747;object-fit:contain}
+.forest-river-page .forest-landscape-story{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,40px)}
+.forest-river-page .forest-track-story{grid-template-columns:minmax(0,252px) minmax(0,1fr);margin-top:0}
+.forest-river-page .forest-transition{margin-top:20px}
+.forest-river-page .forest-research-story{margin-top:22px}
+.forest-river-page .season-comparison{min-width:0;border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.forest-river-page .season-comparison legend{font:600 12px/1.5 system-ui,sans-serif;color:var(--journal-gold);margin:0 0 10px;padding:0}
+.forest-river-page .season-comparison input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.forest-river-page .season-comparison label{display:flex;justify-content:center;align-items:center;min-height:44px;text-align:center;cursor:pointer;border:1px solid var(--journal-rule);padding:8px;font:500 12px/1.25 system-ui,sans-serif;color:var(--journal-muted)}
+.forest-river-page .season-comparison input:checked+label{background:var(--journal-gold);border-color:var(--journal-gold);color:#172019}
+.forest-river-page .season-comparison input:focus-visible+label{outline:2px solid var(--journal-gold);outline-offset:3px}
+.forest-river-page .season-panels{grid-column:1/-1;min-width:0}
+.forest-river-page .season-panels .journal-image-button img{aspect-ratio:16/9;object-fit:contain}
+.forest-river-page .season-low{display:none}
+.forest-river-page #season-2026:checked~.season-panels .season-low{display:block}
+.forest-river-page #season-2026:checked~.season-panels .season-high{display:none}
+.forest-river-page .season-note{grid-column:1/-1;font:400 11px/1.5 system-ui,sans-serif;color:var(--journal-muted);margin:2px 0 0}
+@media(max-width:620px){.forest-river-page .forest-landscape-story,.forest-river-page .forest-track-story{grid-template-columns:minmax(0,1fr);gap:18px}.forest-river-page .journal-cover .journal-image-button img{aspect-ratio:16/9;object-fit:cover}.forest-river-page .forest-track-story .journal-side-copy{grid-row:1}.forest-river-page .forest-research-story{margin-top:18px}}
