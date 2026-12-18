@@ -72,3 +72,17 @@
  .journal-footer{margin-top:26px}
 }
 @media(prefers-reduced-motion:reduce){.journal-image-button img{transition:none}}
+
+/* A single reading rail: no alternating wide and narrow sections. */
+.journal-page{--journal-width:800px;--journal-wide:var(--journal-width)}
+.journal-article{width:100%;max-width:var(--journal-width);margin-inline:auto}
+.journal-article>.journal-back{margin-top:24px}
+.journal-head{width:100%;max-width:none;padding-inline:0}
+.journal-cover,.journal-toc,.journal-section,.journal-copy,.journal-side-story,.journal-diptych,.journal-scientific,.journal-closing,.journal-footer{width:100%;max-width:none;min-width:0;box-sizing:border-box}
+.journal-side-story{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+.journal-side-story-reverse{flex-direction:column-reverse}
+.journal-side-copy{width:100%}
+.journal-side-story .journal-portrait{width:100%;max-width:none;margin:0}
+.journal-side-story .journal-portrait .journal-image-button{max-width:300px;margin-inline:auto}
+.journal-side-story .journal-portrait figcaption{max-width:300px;margin-inline:auto}
+@media(max-width:620px){.journal-side-story{gap:18px}.journal-side-story .journal-portrait .journal-image-button,.journal-side-story .journal-portrait figcaption{max-width:245px}}
