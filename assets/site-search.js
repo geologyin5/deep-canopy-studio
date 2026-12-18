@@ -47,6 +47,9 @@
   const squash=s=>String(s||'').replace(/\s+/g,' ').trim();
   const norm=s=>squash(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const tokenize=s=>[...new Set(norm(s).match(/[\p{L}\p{N}]+/gu)||[])];
+  const stopWords=new Set(['a','an','the','and','of','to','in','on','for','with','by','at','from']);
+  const searchWords=s=>{const all=tokenize(s), meaningful=all.filter(w=>!stopWords.has(w));return meaningful.length?meaningful:all};
+  const hasWord=(tokens,word)=>tokens.some(token=>token.startsWith(word));
   function read(el){
     if(!el)return '';
     const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
@@ -67,7 +70,7 @@
     title=squash(title);body=squash(body);
     if(!title||!url||entryKeys.has(url+'|'+norm(title)))return;
     entryKeys.add(url+'|'+norm(title));
-    entries.push({title,group,url,parent,body,description:squash(description),kind,titleText:norm(title),bodyText:norm(body),parentText:norm(parent+' '+group)});
+    entries.push({title,group,url,parent,body,description:squash(description),kind,titleText:norm(title),bodyText:norm(body),parentText:norm(parent+' '+group),titleTokens:tokenize(title),bodyTokens:tokenize(body),parentTokens:tokenize(parent+' '+group),descriptionTokens:tokenize(description),tokens:tokenize(title+' '+parent+' '+group+' '+body)});
   }
   function pageKey(href,from){
     try{
@@ -146,27 +149,26 @@
     loading=false;render();
   }
   function matches(e,words){
-    const hay=e.titleText+' '+e.parentText+' '+e.bodyText;
-    return words.every(w=>hay.includes(w));
+    return words.every(w=>hasWord(e.tokens,w));
   }
   function score(e,words,query){
     let weight=e.kind==='page'?3:0;
     if(e.titleText===query)weight+=130;
     else if(e.titleText.includes(query))weight+=65;
-    if(words.every(w=>e.titleText.includes(w)))weight+=30;
+    if(words.every(w=>hasWord(e.titleTokens,w)))weight+=30;
     for(const w of words){
-      if(e.titleText.includes(w))weight+=16;
-      if(e.parentText.includes(w))weight+=2;
-      if(norm(e.description).includes(w))weight+=5;
-      if(e.bodyText.includes(w))weight+=1;
+      if(hasWord(e.titleTokens,w))weight+=16;
+      if(hasWord(e.parentTokens,w))weight+=2;
+      if(hasWord(e.descriptionTokens,w))weight+=5;
+      if(hasWord(e.bodyTokens,w))weight+=1;
     }
-    if(e.kind==='section'&&words.every(w=>e.bodyText.includes(w)))weight+=3;
+    if(e.kind==='section'&&words.every(w=>hasWord(e.bodyTokens,w)))weight+=3;
     return weight;
   }
   function excerpt(e,words){
     if(!words.length)return e.description||e.body.slice(0,200);
-    if(e.description&&words.some(w=>norm(e.description).includes(w)))return e.description.length>250?e.description.slice(0,247)+'…':e.description;
-    const positions=words.map(w=>e.bodyText.indexOf(w)).filter(i=>i>=0);
+    if(e.description&&words.some(w=>hasWord(e.descriptionTokens,w)))return e.description.length>250?e.description.slice(0,247)+'…':e.description;
+    const positions=words.map(w=>e.bodyText.search(new RegExp('(?<![\\p{L}\\p{N}])'+w,'u'))).filter(i=>i>=0);
     if(!positions.length)return e.description||e.body.slice(0,200);
     const pos=Math.min(...positions),start=Math.max(0,pos-48),end=Math.min(e.body.length,start+230);
     let snippet=e.body.slice(start,end);
@@ -176,7 +178,7 @@
   }
   function highlight(el,value,words){
     if(!words.length){el.textContent=value;return}
-    const regex=new RegExp('('+words.map(w=>w.replace(/[.*+?^$|{}()[\]\\]/g,'\\$&')).join('|')+')','gi');
+    const regex=new RegExp('(?<![\\p{L}\\p{N}])('+words.join('|')+')','giu');
     const pieces=value.split(regex);
     pieces.forEach((piece,i)=>{
       if(i%2){const mark=document.createElement('mark');mark.textContent=piece;el.append(mark)}
@@ -186,14 +188,14 @@
   function makeResult(e,words){
     const row=document.createElement('article');row.className='search-result';
     const type=document.createElement('p');type.className='search-type';
-    type.textContent=e.group+(e.parent&&e.parent!==e.title?' · '+e.parent:'');
+    type.textContent=e.group+(e.parent&&e.parent!==e.title&&norm(e.parent)!==norm(e.group)?' · '+e.parent:'');
     const h=document.createElement('h3');const a=document.createElement('a');a.href=e.url;highlight(a,e.title,words);h.append(a);
     const sn=document.createElement('p');sn.className='search-snippet';highlight(sn,excerpt(e,words),words);
     const arrow=document.createElement('a');arrow.href=e.url;arrow.className='search-arrow';arrow.textContent='↗';arrow.setAttribute('aria-label','Open '+e.title);
     row.append(type,h,sn,arrow);return row;
   }
   function render(){
-    const query=norm(input.value),words=tokenize(query),hasSearch=words.length>0||category!=='All';
+    const query=norm(input.value),words=searchWords(query),hasSearch=words.length>0||category!=='All';
     clear.hidden=!input.value;
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
     browse.hidden=hasSearch;results.hidden=!hasSearch;more.hidden=true;empty.hidden=true;
