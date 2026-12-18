@@ -53,3 +53,64 @@ document.querySelectorAll('.related').forEach((section,index)=>{
   else window.addEventListener('resize',update,{passive:true});
   update();
 });
+
+
+// Season switcher: original images, user-controlled, and no autoplay.
+document.querySelectorAll('.field-season-view').forEach(view=>{
+  const controls=view.querySelector('.field-season-controls');
+  const buttons=Array.from(view.querySelectorAll('[data-season]'));
+  const panels=Array.from(view.querySelectorAll('[data-season-panel]'));
+  if(!controls||buttons.length<2||buttons.length!==panels.length)return;
+  function showSeason(season){
+    const next=panels.find(panel=>panel.dataset.seasonPanel===season);
+    if(!next||!next.hidden)return;
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.season===season)));
+    panels.forEach(panel=>{
+      const selected=panel===next;
+      panel.hidden=!selected;
+      panel.classList.remove('season-enter');
+      if(selected)panel.classList.add('season-enter');
+    });
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>showSeason(button.dataset.season)));
+  controls.hidden=false;
+});
+
+// A reading progress indicator and small, one-time entrance animations on every page.
+(function(){
+  const main=document.querySelector('main');
+  if(!main)return;
+  const bar=document.createElement('div');
+  bar.className='dc-scroll-progress';
+  bar.setAttribute('aria-hidden','true');
+  document.body.prepend(bar);
+  let frame=0;
+  function update(){
+    frame=0;
+    const root=document.documentElement;
+    const max=root.scrollHeight-window.innerHeight;
+    bar.style.setProperty('--dc-read',max>0?String(Math.max(0,Math.min(1,window.scrollY/max))):'1');
+    bar.hidden=max<=0;
+  }
+  function requestUpdate(){
+    if(!frame)frame=requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('resize',requestUpdate,{passive:true});
+  window.addEventListener('load',requestUpdate,{once:true});
+  if('ResizeObserver' in window)new ResizeObserver(requestUpdate).observe(main);
+  update();
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  const selectors='.studio-wrap > section, main:not(.home-page) .modules > *, main:not(.home-page) .featured, main:not(.home-page) > .related';
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      entry.target.classList.add('dc-revealed');
+      observer.unobserve(entry.target);
+    });
+  },{threshold:0,rootMargin:'0px 0px -12px 0px'});
+  document.querySelectorAll(selectors).forEach(el=>{
+    // Content already on screen stays immediately readable.
+    if(el.getBoundingClientRect().top>=window.innerHeight)observer.observe(el);
+  });
+})();

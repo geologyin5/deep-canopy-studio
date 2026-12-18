@@ -130,3 +130,24 @@ main.home-page.studio-home{width:100%;max-width:none;min-width:0;margin-inline:a
 .home-outreach-grid p:not(.kicker){font-size:15px}
 @media(max-width:900px){.home-research-grid{gap:26px}.home-outreach-grid{gap:20px}.studio-home .home-field-feature{gap:30px}}
 @media(max-width:700px){.studio-home .home-introduction{padding:34px 0}.home-editorial-copy p{font-size:15px}.studio-home .home-research,.studio-home .home-field-feature{padding:32px 0}.studio-home .home-outreach{padding-top:32px}.home-research-grid,.studio-home .home-field-feature,.home-outreach-grid{grid-template-columns:minmax(0,1fr);gap:24px}.home-field-copy{order:-1}.home-field-photo{max-width:100%}.home-research-item p:not(.kicker),.home-field-copy p:not(.kicker){font-size:15px}.home-research-item{padding-top:18px}.home-outreach-grid article{padding-top:16px}}
+
+
+/* A single, interactive field journal image rather than another image grid. */
+.field-season-view{min-width:0;width:100%}
+.field-season-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-bottom:1px solid var(--edge);margin-bottom:14px}
+.field-season-controls[hidden],.season-frame[hidden]{display:none!important}
+.field-season-tab{appearance:none;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-width:0;background:none;color:var(--soft);font:inherit;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 15px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.field-season-tab span{font-size:11px;color:inherit;letter-spacing:.035em}
+.field-season-tab strong{font-size:17px;font-weight:550;line-height:1.25}
+.field-season-tab[aria-pressed="true"]{color:var(--cream);background:#d4b98a0d;border-bottom-color:var(--gold)}
+.field-season-tab:hover{background:#d4b98a14;color:var(--cream)}
+.season-frame a{overflow:hidden;background:#222c24}
+.season-frame img{aspect-ratio:16/10;object-fit:cover;transition:transform .6s cubic-bezier(.2,.65,.25,1)}
+.season-frame a:hover img{transform:scale(1.035)}
+.home-field-photo.season-frame figcaption{display:flex;flex-direction:column;gap:4px;color:var(--soft);font-size:13px;line-height:1.5;padding:12px 0 0;margin:0}
+.season-frame figcaption strong{font-size:15px;color:var(--cream);font-weight:550}
+.field-season-credit{font-size:10px;color:var(--soft);line-height:1.5;margin:9px 0 0}
+.season-frame.season-enter{animation:dc-season-enter .48s cubic-bezier(.22,.6,.35,1) both}
+@keyframes dc-season-enter{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.field-season-tab{padding:10px 10px 12px}.field-season-tab strong{font-size:15px}.field-season-view{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.field-season-tab,.season-frame img{transition:none}.season-frame a:hover img{transform:none}.season-frame.season-enter{animation:none}}

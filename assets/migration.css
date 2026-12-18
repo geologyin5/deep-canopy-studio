@@ -311,3 +311,32 @@ footer{background:#0e120f}
 @media(max-width:1000px){.studio-brief{gap:30px}.studio-home .hero-copy{width:58%}.studio-home .hero h1{font-size:clamp(49px,6.4vw,72px)}.studio-field .studio-story{min-height:310px}.studio-story>div{padding:20px}.studio-end{align-items:start;flex-direction:column}}
 @media(max-width:700px){.studio-home .studio-hero{min-height:570px}.studio-home .hero-inner{padding:130px 22px 84px}.studio-home .hero-copy{width:100%}.studio-home .hero h1{font-size:clamp(47px,10vw,66px)}.studio-home .hero-photo{object-position:25% 50%}.studio-home .studio-hero::before{background:linear-gradient(0deg,#101710f0 0%,#101710c0 32%,#10171050 65%,#10171005 100%)}.studio-home .hero p:not(.kicker){font-size:16px}.hero-edition{display:none}.studio-wrap{padding:0 20px}.studio-brief{grid-template-columns:1fr;padding:35px 0;gap:22px}.studio-brief>div:last-child p{font-size:15px}.studio-section{padding-top:32px}.studio-section-title{align-items:start;gap:10px;flex-direction:column}.studio-projects,.studio-field,.studio-stories{grid-template-columns:1fr;gap:14px}.studio-field .studio-story,.studio-stories .studio-story{min-height:0;aspect-ratio:16/10}.studio-project-foot{padding:14px 16px}.studio-project-foot h3{font-size:18px}.studio-story h3,.studio-stories .studio-story h3{font-size:28px}.studio-end{margin-top:32px;padding-top:28px}.intro.editorial-intro{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){.studio-story img{transition:none}.studio-story:hover img{transform:none}}
+
+
+/* Motion: short, one-time editorial transitions, with reduced-motion support. */
+.dc-scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:1000;background:#d4b98a;pointer-events:none;transform:scaleX(var(--dc-read,0));transform-origin:left center}
+.site-header nav a:not([aria-current])::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:#d4b98a;transform:scaleX(0);transform-origin:left;transition:transform .23s ease}
+.site-header nav a:not([aria-current]):hover::after,.site-header nav a:not([aria-current]):focus-visible::after{transform:scaleX(1)}
+.studio-text-link span{transition:transform .2s ease}
+.studio-text-link:hover span,.studio-text-link:focus-visible span{transform:translate(3px,-2px)}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .studio-home .hero-photo{animation:dc-hero-pan 4.5s cubic-bezier(.15,.55,.3,1) both}
+  .studio-home .hero-copy>*{animation:dc-rise-in .85s cubic-bezier(.2,.65,.3,1) both}
+  .studio-home .hero-copy h1{animation-delay:.08s}
+  .studio-home .hero-copy>p:not(.kicker){animation-delay:.18s}
+  .studio-home .studio-hero-actions{animation-delay:.28s}
+  .intro.editorial-intro .intro-content{animation:dc-rise-in .7s ease both}
+  .dc-revealed:not(:focus-within){animation:dc-reveal .72s cubic-bezier(.2,.67,.3,1) both}
+  .gallery-index .picture a img,.photo-grid .zoom img{transition:transform .45s cubic-bezier(.2,.65,.25,1),filter .2s ease}
+  .gallery-index .picture a:hover img,.photo-grid .zoom:hover img{transform:scale(1.035)}
+  .photo-grid .zoom{overflow:hidden}
+}
+@keyframes dc-hero-pan{0%{transform:scale(1.075)}100%{transform:scale(1.005)}}
+@keyframes dc-rise-in{from{opacity:.12;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dc-reveal{from{opacity:.48;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .site-header nav a:not([aria-current])::after,.studio-text-link span{transition:none}
+  .studio-text-link:hover span,.studio-text-link:focus-visible span{transform:none}
+}
